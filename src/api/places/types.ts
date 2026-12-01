@@ -9,6 +9,15 @@ export const zApiPlaceImage = z.object({
 
 export type ApiPlaceImage = z.infer<typeof zApiPlaceImage>
 
+export const zApiPlaceMenuImage = z.object({
+  id: z.string(),
+  position: z.number(),
+  preview_url: z.string(),
+  url: z.string(),
+})
+
+export type ApiPlaceMenuImage = z.infer<typeof zApiPlaceMenuImage>
+
 export const zApiPlace = z.object({
   id: z.string(),
   suffix: z.string().optional(),
@@ -29,6 +38,9 @@ export const zApiPlace = z.object({
   logo_url: z.string(),
   background_url: z.string(),
   gallery: z.array(zApiPlaceImage),
+  // Defaulted so the page still parses if it is served by an API deploy that
+  // predates the menu.
+  menu: z.array(zApiPlaceMenuImage).default([]),
 })
 
 export type ApiPlace = z.infer<typeof zApiPlace>

@@ -9,6 +9,7 @@ import type { ApiAdminPlace, ApiAdminPlaceInput } from '#/api/admin/types'
 import { AdminConfirmDialog } from '#/components/admin/admin-confirm-dialog'
 import { AdminGalleryEditor } from '#/components/admin/admin-gallery-editor'
 import { AdminImageSlot } from '#/components/admin/admin-image-slot'
+import { AdminMenuEditor } from '#/components/admin/admin-menu-editor'
 import { AdminPaymentPanel } from '#/components/admin/admin-payment-panel'
 import { AdminPlaceForm } from '#/components/admin/admin-place-form'
 import { AdminQrPanel } from '#/components/admin/admin-qr-panel'
@@ -212,6 +213,7 @@ export const AdminPlaceEditor: React.FC<AdminPlaceEditorProps> = ({
           </div>
 
           <AdminGalleryEditor place={place} onPreview={setPreviewUrl} />
+          <AdminMenuEditor place={place} onPreview={setPreviewUrl} />
           <AdminQrPanel placeId={place.id} onPreview={setPreviewUrl} />
           <AdminPaymentPanel place={place} onPreview={setPreviewUrl} />
         </>

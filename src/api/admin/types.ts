@@ -9,6 +9,15 @@ export const zApiAdminImage = z.object({
 
 export type ApiAdminImage = z.infer<typeof zApiAdminImage>
 
+export const zApiAdminMenuImage = z.object({
+  id: z.string(),
+  position: z.number(),
+  preview_url: z.string(),
+  url: z.string(),
+})
+
+export type ApiAdminMenuImage = z.infer<typeof zApiAdminMenuImage>
+
 export const zApiAdminPlace = z.object({
   id: z.string(),
   suffix: z.string().nullable(),
@@ -31,6 +40,7 @@ export const zApiAdminPlace = z.object({
   logo_url: z.string(),
   background_url: z.string(),
   gallery: z.array(zApiAdminImage),
+  menu: z.array(zApiAdminMenuImage).default([]),
 })
 
 export type ApiAdminPlace = z.infer<typeof zApiAdminPlace>
@@ -41,6 +51,7 @@ export const zApiAdminPlaceInput = zApiAdminPlace.omit({
   logo_url: true,
   background_url: true,
   gallery: true,
+  menu: true,
   updated_at: true,
   payment_token: true,
 })
@@ -74,6 +85,8 @@ export const zApiPlaceExport = z.object({
   logo: z.string().nullable(),
   background: z.string().nullable(),
   gallery: z.array(z.string()),
+  // Optional: a bundle exported before the menu existed has no such key.
+  menu: z.array(z.string()).default([]),
 })
 
 export type ApiPlaceExport = z.infer<typeof zApiPlaceExport>

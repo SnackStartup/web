@@ -7,6 +7,7 @@ import {
   FaImage,
   FaFacebook,
   FaInstagram,
+  FaUtensils,
   FaWifi,
 } from 'react-icons/fa6'
 import { FileUploadGallery } from '#/components/file-upload-gallery'
@@ -33,6 +34,7 @@ import { useApiIsAdminQuery } from '#/api/admin/use-is-admin-query'
 import { useThanksStore, THANKS_TTL_MS } from '#/stores/thanks-store'
 import { WalletBar } from '#/components/wallet/wallet-bar'
 import { WifiDialog } from '#/components/wifi-dialog'
+import { MenuDialog } from '#/components/menu-dialog'
 import { cn } from '#/lib/utils'
 
 export type PlaceViewProps = {
@@ -87,6 +89,7 @@ export const PlaceView: React.FC<PlaceViewProps> = ({
   const [verifyingCoffee, setVerifyingCoffee] = useState(false)
   const [showCoffeeCounter, setShowCoffeeCounter] = useState(false)
   const [showWifiDialog, setShowWifiDialog] = useState(false)
+  const [showMenuDialog, setShowMenuDialog] = useState(false)
   const apiClaimMutation = useApiClaimMutation()
   const apiGoogleAuthMutation = useApiGoogleAuthMutation()
   const clientTapTimesRef = useRef<number[]>([])
@@ -264,6 +267,14 @@ export const PlaceView: React.FC<PlaceViewProps> = ({
   const handleWifiButtonClicked = () => {
     capture('wifi_opened', placeProps)
     setShowWifiDialog(true)
+  }
+
+  const handleMenuButtonClicked = () => {
+    capture('menu_opened', {
+      ...placeProps,
+      pages: place.menu.length,
+    })
+    setShowMenuDialog(true)
   }
 
   const handleWifiCopyClicked = () => {
@@ -595,6 +606,22 @@ export const PlaceView: React.FC<PlaceViewProps> = ({
           </Button>
         )}
       </div>
+      {place.menu.length > 0 && (
+        <>
+          <Separator
+            className="bg-primary -my-2 opacity-25"
+            style={neonStyles}
+          />
+          <Button
+            variant="ghost"
+            className="h-auto w-full py-2 whitespace-normal"
+            onClick={handleMenuButtonClicked}
+          >
+            <FaUtensils className="size-5" />
+            Zobacz menu
+          </Button>
+        </>
+      )}
       {showWifi && (
         <>
           <Separator
@@ -630,6 +657,12 @@ export const PlaceView: React.FC<PlaceViewProps> = ({
         disabled={preview}
         onOpenChange={setShowWifiDialog}
         onCopy={handleWifiCopyClicked}
+      />
+      <MenuDialog
+        open={showMenuDialog}
+        pages={place.menu}
+        placeName={place.name}
+        onOpenChange={setShowMenuDialog}
       />
       <ThanksScreen
         visible={showThanksScreen}

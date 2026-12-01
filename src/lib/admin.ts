@@ -64,4 +64,5 @@ export const adminPlaceToApiPlace = (place: ApiAdminPlace): ApiPlace => ({
   logo_url: place.logo_url,
   background_url: place.background_url,
   gallery: place.gallery,
+  menu: place.menu,
 })
