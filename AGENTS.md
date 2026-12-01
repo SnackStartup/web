@@ -134,3 +134,6 @@ invalidate-place-queries.ts         apiAdminInvalidatePlaceQueries
 ## Prose
 
 No em dashes in UI copy, comments or docs. Use a normal sentence or a colon.
+No backticks in comments either, single or double. Name the thing in quotes
+('enabled', 'admin_') or just write it plainly. Backticks stay for real template
+literals in code.

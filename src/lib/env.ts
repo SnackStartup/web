@@ -1,5 +1,5 @@
-// Vite sets MODE from the `--mode` flag: "development" for `vite dev`,
-// "production" for a plain `vite build`, "staging" for `--mode staging`.
+// Vite sets MODE from the '--mode' flag: 'development' for 'vite dev',
+// 'production' for a plain 'vite build', 'staging' for '--mode staging'.
 const mode = import.meta.env.MODE
 
 export type AppEnvironment = 'local' | 'staging' | 'prod'

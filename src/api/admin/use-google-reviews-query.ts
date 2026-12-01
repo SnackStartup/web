@@ -4,7 +4,7 @@ import { adminKeys } from '../query-keys'
 import type { ApiGoogleReviews } from '../places/types'
 
 // The public route hides unpublished places, so the draft preview reads the same
-// payload through the admin route. ``enabled`` waits until the link is saved, when
+// payload through the admin route. 'enabled' waits until the link is saved, when
 // the route would answer with an empty payload for a link nobody stored.
 export const useApiAdminGoogleReviewsQuery = (
   placeId: string,

@@ -27,7 +27,7 @@ export type AdminGooglePlaceFieldProps = {
   value: string | null
   // The refresh call needs the slug; a new place has none yet.
   placeId: string
-  // The stored Google id. It differs from ``value`` until a newly picked venue is
+  // The stored Google id. It differs from 'value' until a newly picked venue is
   // saved, and refreshing earlier would ask about a link the database lacks.
   savedGooglePlaceId: string | null
   isNew: boolean

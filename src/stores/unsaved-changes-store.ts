@@ -8,7 +8,7 @@ export type UnsavedDraft = {
   save: () => Promise<void>
 }
 
-// `proceed` leaves, `reset` stays. For a navigation they come from the
+// 'proceed' leaves, 'reset' stays. For a navigation they come from the
 // router's blocker resolver; for sign out the guard supplies them.
 export type LeaveRequest = {
   intent: LeaveIntent
